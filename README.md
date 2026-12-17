@@ -35,7 +35,7 @@ It runs on your machine with Docker Compose. Single-tenant by design, AGPL-3.0.
 | **Typed knowledge graph** | 20 entity types — requirements, decisions, tests, runs, releases, roadmaps, standards, docs, config — and 14 relation types, validated on every write. |
 | **Change history** | Every update stores a new version and a required change summary. Read the history back with the entry. |
 | **Conflict-safe writes (CAS)** | Pass `expected_version`: a stale write gets `VERSION_CONFLICT` instead of overwriting someone else's change. |
-| **Draft change sets** | Open a transaction, create entries as drafts, then activate them together — or cancel and discard them. |
+| **Draft change sets** | Open a transaction, create entries as drafts, then activate them together or cancel the transaction. Known alpha limitation: an entry created with an explicit `status` inside a transaction is live at once. |
 | **Session recovery** | `txn_check_interrupted` lists the transactions a stopped session left open, so the next one can finish or cancel them. |
 | **Semantic and structured retrieval** | Cosine search over pgvector, nearest related entries, and boolean filters on type, project, component, status and tags. |
 | **Bring your own embeddings** | Any OpenAI-compatible endpoint, a local Ollama to run the whole stack offline, or a deterministic mock for CI (no semantic meaning). |
@@ -110,6 +110,7 @@ Full schemas: [`docs/mcp-tools.md`](docs/mcp-tools.md).
 - **Single-tenant:** one instance, one knowledge base, one Postgres.
 - **Token auth:** a bearer token is generated on first start in `./data/auth.token` (mode 0600). The engine reads the file on every check, so rotating it needs no restart.
 - **Runs where you run it:** with a local Ollama for embeddings, the whole stack runs offline on your machine.
+- **Before you expose the host:** the default `docker-compose.yml` publishes port 7777 and PostgreSQL 5432 on all interfaces, with the PostgreSQL password `kvendra`. On a shared network, bind both ports to `127.0.0.1` and set your own password.
 - **Signed releases:** images are signed with cosign (keyless) and ship an SPDX SBOM.
 - **Not in the open engine:** multi-tenancy, roles, identity providers, managed embeddings, and the work cycle (specs, proof per criterion, releases with checks). Those are part of hosted Kvendra — [kvendra.com](https://kvendra.com).
 
