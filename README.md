@@ -24,6 +24,8 @@
 
 <hr>
 
+> **Status:** alpha (`0.1.0-alpha.2`). Maintained for security fixes only; active development happens in [hosted Kvendra](https://kvendra.com).
+
 kvendra-platform is the open engine behind Kvendra: one Postgres, one MCP endpoint, and a typed record of what a software project decided, required, tested and released. Coding agents read and write that record across sessions, so each new session starts from the project's decisions and their reasons, not from a blank chat.
 
 It runs on your machine with Docker Compose. Single-tenant by design, AGPL-3.0.
