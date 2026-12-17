@@ -28,6 +28,8 @@ kvendra-platform is the open engine behind Kvendra: one Postgres, one MCP endpoi
 
 It runs on your machine with Docker Compose. Single-tenant by design, AGPL-3.0.
 
+> **Working as a team?** [Hosted Kvendra](https://kvendra.com) is the multi-tenant version: workspaces with their own schema, roles and permissions, approvals, a shared inbox for agents and people, and managed embeddings. Nothing to operate. [See plans →](https://kvendra.com/pricing)
+
 ## Capabilities
 
 | Capability | What it gives you |
@@ -113,6 +115,23 @@ Full schemas: [`docs/mcp-tools.md`](docs/mcp-tools.md).
 - **Before you expose the host:** the default `docker-compose.yml` publishes port 7777 and PostgreSQL 5432 on all interfaces, with the PostgreSQL password `kvendra`. On a shared network, bind both ports to `127.0.0.1` and set your own password.
 - **Signed releases:** images are signed with cosign (keyless) and ship an SPDX SBOM.
 - **Not in the open engine:** multi-tenancy, roles, identity providers, managed embeddings, and the work cycle (specs, proof per criterion, releases with checks). Those are part of hosted Kvendra — [kvendra.com](https://kvendra.com).
+
+## Hosted Kvendra
+
+This engine is single-tenant: one instance, one knowledge base, one token. For a team, [hosted Kvendra](https://kvendra.com) runs the same tool names as a managed, multi-tenant service and adds what the open engine leaves out.
+
+| | kvendra-platform (this repo) | Hosted Kvendra |
+|---|---|---|
+| **Tenancy** | Single-tenant, one instance | Multi-tenant: each workspace has its own schema |
+| **Workspaces** | One knowledge base | One account, several workspaces (Team and up) |
+| **People** | One bearer token | Roles and permissions: each role opens its own doors (Team and up) |
+| **Review** | — | A member's change to a decision waits for a second signature (Team and up) |
+| **Coordination** | — | A shared inbox for agents and people (Team and up) |
+| **Embeddings** | Bring your own | Managed |
+| **Work cycle** | — | Specs, proof per criterion, releases with checks |
+| **Operations** | You run it | Hosted: nothing to install or operate |
+
+[Compare plans at kvendra.com/pricing →](https://kvendra.com/pricing)
 
 ## Clients & related projects
 
